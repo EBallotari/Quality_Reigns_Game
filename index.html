@@ -1,0 +1,104 @@
+!DOCTYPE html
+html lang=pt-BRheadmeta charset=utf-8
+meta name=viewport content=width=device-width, initial-scale=1, viewport-fit=cover
+titleQualidade em Jogotitle
+style
+root{--bg#f6f4ef;--fg#1d1d1b;--mut#6b6b66;--card#fff;--bd#d9d5ca;--ac#e8730c;--ok#2e8b57;--bad#c0392b;box-sizingborder-box;padding-topenv(safe-area-inset-top,0px);padding-bottomenv(safe-area-inset-bottom,0px);color-schemelight}
+@media(prefers-color-schemedark){rootnot([data-theme=light]){--bg#171716;--fg#ecebe6;--mut#9a9992;--card#232321;--bd#3a3a36;--ok#4cc38a;--bad#ef6b5b;color-schemedark}}
+root[data-theme=dark]{--bg#171716;--fg#ecebe6;--mut#9a9992;--card#232321;--bd#3a3a36;--ok#4cc38a;--bad#ef6b5b;color-schemedark}
+html{scroll-padding-topenv(safe-area-inset-top,0px)}
+body{margin0;backgroundvar(--bg);colorvar(--fg);font16px1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width560px;margin0 auto;padding16px}
+h1{font-size1.3rem;margin0 0 4px}h2{font-size1.1rem;margin14px 0 6px}
+.m{colorvar(--mut);font-size.88rem}
+.box{backgroundvar(--card);border1px solid var(--bd);border-radius12px;padding14px;margin10px 0}
+.bars{displaygrid;grid-template-columns1fr 1fr;gap8px}
+.bar b{displayflex;justify-contentspace-between;font-size.85rem}
+.tr{height9px;backgroundvar(--bd);border-radius5px;overflowhidden}
+.tr i{displayblock;height100%;backgroundvar(--ac);transitionwidth .3s}
+.low i{backgroundvar(--bad)}
+button{fontinherit;colorvar(--fg);backgroundvar(--card);border1px solid var(--bd);border-radius10px;padding12px;margin6px 0;width100%;text-alignleft;cursorpointer}
+buttonhover{border-colorvar(--ac)}button.p{backgroundvar(--ac);color#fff;border-colorvar(--ac);text-aligncenter;font-weight600}
+.tag{displayinline-block;font-size.75rem;backgroundvar(--ac);color#fff;border-radius6px;padding2px 8px;margin-bottom6px}
+.up{colorvar(--ok)}.dn{colorvar(--bad)}.warn{border-colorvar(--bad)}
+.av{width84px;height84px;flexnone}.who{displayflex;gap12px;align-itemscenter;margin-bottom8px}
+.cast{displayflex;gap10px;flex-wrapwrap}.cast div{text-aligncenter;font-size.75rem}.cast .av{width56px;height56px}
+table{width100%;border-collapsecollapse;font-size.88rem}td,th{padding4px;border-bottom1px solid var(--bd);text-alignleft}
+.dt{displayflex;gap6px;margin-top8px}.dt span{flex1;displayflex;flex-directioncolumn;align-itemscenter;font-size.7rem;colorvar(--mut)}.dt u{height22px;displayflex;align-itemscenter;text-decorationnone}.dt i{border-radius50%;backgroundvar(--ac);displayblock}
+styleheadbodymain id=appmain
+script
+const N=[Qualidade,Prazo,Orçamento,Equipe],
+CAT={RRequisitos (REQ),GProjetos (GPR),PPessoas (RH),VVerificação e Validação (VV),AAvaliação objetiva (CP-F),MMedição (MED),CCiclo de vida (12207)},
+ nome, papel, pele, cabelo, estilo, camisa, acessório (1 óculos, 2 gravata), fundo
+CH={M[Dona Marta,Cliente da FarmaBem,#e8b796,#9a9a9a,0,#c0392b,0,#fde3cf],D[Diego,Diretor,#d9a07a,#2b2b2b,4,#34495e,2,#dde6ee],A[Ana,Dev sênior,#c68a63,#3b2a20,2,#27ae60,0,#dff3e6],B[Beto,Dev novo no time,#f0c8a8,#6b3b1f,1,#e67e22,0,#fbe6cf],C[Carla,Qualidade,#a96b46,#1a1a1a,3,#8e44ad,1,#eadcf3]},
+ quem fala, processo, fala, opção boa, efeitos [Q,P,O,E], atalho, efeitos, guia, retrabalho, cancela retrabalho
+K={
+amb[M,R,Quero um app de pedidos para a FarmaBem. Tem que ser rápido!,Perguntar o que é “rápido” e definir critérios de aceitação,[10,-5,0,0],Anotar “rápido” e seguir em frente,[-10,5,0,0],REQ 1, REQ 2,1],
+prz[D,G,Preciso de um prazo fechado hoje, para avisar a diretoria.,Estimar pelo tamanho (ex. story points) e dividir em tarefas,[0,-5,0,5],Prometer o prazo no chute,[0,10,0,-10],GPR 3, 4, 11,1],
+risk[A,G,A API do fornecedor de pagamentos pode atrasar.,Registrar o risco e criar plano de contingência,[0,-5,-5,5],Ignorar o risco,[0,5,5,0],GPR 10, GPR 17,1],
+cic[D,C,Vamos já para o código, sem perder tempo planejando!,Seguir as atividades do ciclo de vida,[5,-5,0,5],Codificar direto,[-10,10,5,0],GPR 2, PCP 1 e 3; ISO 12207,1],
+beto[B,P,Cheguei hoje! Onde está o processo do time,Integrar e treinar no processo,[5,-5,-5,10],Colocar direto para produzir,[-10,5,0,-5],GRC 5, GPE 2; CAP 1-2,0],
+mud[M,R,Adorei! E se o app também fizesse entregas Dá para incluir agora,Avaliar o impacto, registrar e negociar,[5,0,5,0],Aceitar na hora,[-10,-5,10,-5],REQ 5, GPR 1, GCO 2,1],
+ana[A,P,Estou virando as noites no módulo de pagamentos...,Redistribuir tarefas,[0,-5,0,10],Manter o ritmo,[0,5,0,-20],GPR 6, 11, 14,0],
+rev[C,V,O código está pronto. Posso revisar antes de integrar,Fazer a revisão por pares,[10,-5,0,0],Integrar sem revisão,[-15,5,5,0],VV 1-2, ITP 3,1],
+dem[A,P,Recebi outra proposta. E só eu conheço os pagamentos...,Documentar e compartilhar o conhecimento e entender a saída,[5,-5,0,5],Confiar na memória dela,[-10,5,0,-10],CDV 7-8, GRC 9,1],
+rec[D,P,A equipe entregou um sprint difícil.,Reconhecer com critérios claros,[0,0,-5,10],Não reconhecer, ou escolher por simpatia,[0,0,5,-10],REC 1-2,0],
+gar[C,G,Sou a única revisora e as entregas estão empilhando.,Treinar um segundo revisor e balancear a fila,[0,-5,-5,5],Pedir que eu trabalhe mais rápido,[-10,5,0,-10],GPR 6, 14,0],
+bug[M,V,O app travou na homologação! Vocês testaram,Registrar, analisar a causa e corrigir,[10,-5,5,0],Corrigir rápido sem registrar,[-5,5,0,0],VV 4, GPR 19,1],
+chk[C,A,Antes de entregar, que tal usar o checklist do processo,Usar o checklist,[10,-5,5,0],Entregar sem checar,[-10,5,5,0],CP-F (v), GPC 2-3,1],
+nao[M,R,Isso não é o que eu pedi!,Revisar os requisitos com a cliente e ajustar,[5,-5,5,0],Insistir que estava no escopo,[-10,0,0,-5],REQ 1, 5; GPR 15,1],
+val[M,V,Posso ver o app funcionando,Demonstrar e coletar o aceite,[10,-5,0,0],Entregar sem validar,[-10,5,5,0],VV, ITP 6, GPR 15,1],
+lic[D,C,O projeto está acabando. Vamos encerrar,Registrar lições aprendidas e encerrar formalmente,[5,-5,0,5],Seguir adiante sem registrar,[-5,5,5,0],GPR 16, 19; GPC 4,1],
+med[D,M,Como está o projeto, em números,Mostrar medidas simples (defeitos, retrabalho, esforço),[5,-5,5,0],Responder pela impressão,[-5,0,-10,0],MED 3-4,0],
+bur[D,G,Quero 12 aprovações para cada mudança!,Adaptar aprovar só o que muda escopo, custo ou prazo,[5,-5,0,5],Cumprir todas as 12 aprovações,[0,-15,-5,-10],GPR 2; Aula 2,0]},
+pk=a=a[Math.floor(Math.random()a.length)],
+BT=[()=amb,()=pk([prz,risk,cic]),()=beto,()=mud,()=ana,()=rev,f=f.anadempk([rec,gar]),f=f.revbugchk,f=f.ambf.mudnaoval,()=pk([lic,med,bur])],
+PR={plan[Plano e acompanhamento (GPR 5, 14, 18),Em cada carta, a maior perda entre Prazo e Orçamento diminui em 5.],
+req[Gerência de requisitos (REQ 4, 5),Cartas de Requisitos nunca reduzem a Qualidade.],
+aud[Avaliação objetiva (CP-F, GPC 3),A cada sprint, 1 retrabalho pendente é detectado e cancelado.],
+med[Medição (MED 1 a 5),Além de quais indicadores cada opção afeta, você vê se eles sobem ou descem.],
+rh[Capacitação e gestão de pessoas (CAP  GPE),Perdas de Equipe diminuem em 5.]},
+ED={PrazoDiego cancela o projeto o lançamento passou do prazo.,OrçamentoA FarmaBem corta o contrato o dinheiro acabou.,EquipeO time inteiro pede para sair. Não sobrou ninguém para entregar.,QualidadeDona Marta rejeita a entrega em definitivo.};
+function av(k){let[,,sk,hr,st,sh,a,bg]=CH[k],H=[`path d=M26 52c-2-24 10-34 24-34s26 10 24 34c-5-9-12-13-24-13s-19 4-24 13z fill=${hr}circle cx=50 cy=15 r=7 fill=${hr}`,`path d=M27 48c-2-24 12-32 23-32s25 8 23 32c-5-8-12-12-23-12s-18 4-23 12z fill=${hr}`,`path d=M24 58c-6-32 8-42 26-42s32 10 26 42l-3 22H27z fill=${hr}`,`g fill=${hr}circle cx=34 cy=31 r=11circle cx=50 cy=24 r=12circle cx=66 cy=31 r=11g`,];
+return `svg class=av viewBox=0 0 100 100 role=img aria-label=${CH[k][0]}rect width=100 height=100 rx=14 fill=${bg}${st==2H[2]}path d=M14 100c0-22 14-30 36-30s36 8 36 30z fill=${sh}${a==2'path d=M50 72l-4 8 4 16 4-16z fill=#b22'}ellipse cx=50 cy=48 rx=19 ry=22 fill=${sk}${st==2H[st]}circle cx=43 cy=47 r=2.2 fill=#222circle cx=57 cy=47 r=2.2 fill=#222path d=M43 58q7 6 14 0 stroke=#222 fill=none stroke-width=2${a==1'g fill=none stroke=#222 stroke-width=1.6circle cx=43 cy=47 r=6circle cx=57 cy=47 r=6path d=M49 47h2g'}svg`}
+let s,$=i=document.getElementById(i),sh=a=a.sort(()=Math.random()-.5),cl=x=Math.max(0,Math.min(100,x)),sg=n=(n0+)+n;
+function start(){s={i0,v[50,50,50,50],q[],pr[],f{},log[]};
+$(app).innerHTML=`h1Qualidade em Jogoh1p class=mA FarmaBem, rede de farmácias, contratou o seu time para entregar um app de pedidos em 10 sprints. Você é o gerente do projeto. A cada sprint, alguém do time ou do cliente traz uma situação e você decide. Atalhos ganham Prazo ou Orçamento agora, mas derrubam a Qualidade e voltam como retrabalho. Nos sprints 3, 6 e 9 você escolhe uma prática do MR-MPS para adotar. Cada opção mostra quais indicadores ela afeta e o tamanho do impacto (ponto maior pesa mais), mas não se o indicador sobe ou desce. Os atalhos cobram caro.pdiv class=box cast${Object.keys(CH).map(k=`div${av(k)}brb${CH[k][0]}bbrspan class=m${CH[k][1]}spandiv`).join()}divdiv class=boxbComo vencerb terminar o sprint 10 com os 4 indicadores em pelo menos 50 e Qualidade em pelo menos 60. Se qualquer indicador chegar a 0, o projeto acaba na hora. Todos começam em 50.divbutton class=p onclick=step()Começarbutton`}
+function bars(){return `div class=bars${s.v.map((x,k)=`div class=bar ${x25low}bspan${N[k]}spanspan${x}spanbdiv class=tri style=width${x}%idivdiv`).join()}divp class=mSprint ${Math.min(s.i+1,10)}10 · Retrabalhos pendentes ${s.q.length}${s.pr.length · Práticas +s.pr.map(p=PR[p][0].split( ()[0]).join(, )}p`}
+function lost(){let k=s.v.findIndex(x=x=0);if(k=0){end(N[k]);return 1}}
+function step(){if(s.i=10)return end();
+if(s.pr.includes(aud)&&s.q.length)s.q.shift();
+let b=;s.q.filter(d=d=s.i).forEach(()={[-15,-15,-10,0].forEach((d,k)=s.v[k]=cl(s.v[k]+d));b+=`div class=box warnb class=dnRetrabalho!b O que foi pulado voltou a cobrar Qualidade −15, Prazo −15, Orçamento −10.div`});
+s.q=s.q.filter(d=ds.i);if(lost())return;
+let id=BT[s.i](s.f),c=K[id],o=sh([[c[3],c[4],1],[c[5],c[6],0]]),w=CH[c[0]];
+s.cur=[id,c,o];
+$(app).innerHTML=bars()+b+`div class=boxdiv class=who${av(c[0])}divb${w[0]}bbrspan class=m${w[1]}spandivdivspan class=tag${CAT[c[1]]}spanp“${c[2]}”p${o.map((x,k)=`button onclick=pick(${k})${x[0]}${dots(ef(c,x))}button`).join()}div`}
+function ef(c,x){let e2=x[1].map(d=!x[2]&&d0-Math.ceil(-d1.55)5d);
+if(s.pr.includes(req)&&c[1]==R&&e2[0]0)e2[0]=0;
+if(s.pr.includes(rh)&&e2[3]0)e2[3]=Math.min(0,e2[3]+5);
+if(s.pr.includes(plan)){let j=e2[1]=e2[2]12;if(e2[j]0)e2[j]=Math.min(0,e2[j]+5)}
+return e2}
+function dots(e){let m=s.pr.includes(med);return `div class=dt${e.map((d,j)={let a=Math.abs(d),z=a(a=59a=101521)4;return `spanui style=width${z}px;height${z}px;${aopacity.3}iu${N[j]}${m&&a(d0` b class=up▲b`` b class=dn▼b`)}span`}).join()}div`}
+function pick(k){let[id,c,o]=s.cur,[t,e,g]=o[k],e2=ef(c,o[k]);
+let rw=!g&&c[8];if(rw)s.q.push(s.i+2);if(!g)s.f[id]=1;
+e2.forEach((d,j)=s.v[j]=cl(s.v[j]+d));
+let bonus=!s.q.length;if(bonus)s.v[1]=cl(s.v[1]+5);
+s.log.push({c,g,t});
+let f=e2.map((d,j)=d`span class=${d0updn}${N[j]} ${sg(d)}span`).filter(Boolean).join( · );
+$(app).innerHTML=bars()+`div class=boxpb${t}bpp${fSem efeito direto.}${bonus` span class=upProcesso em dia Prazo +5span`}${rw` span class=dnRetrabalho a caminho (em 2 sprints)span`}pp class=m${gPrática executadaAtalho} · Base no guia ${c[7]}pbutton class=p onclick=nxt()Continuarbuttondiv`;
+if(lost())return}
+function nxt(){s.i++;if([3,6,9].includes(s.i))retro();else step()}
+function retro(){let a=Object.keys(PR).filter(p=!s.pr.includes(p));
+$(app).innerHTML=bars()+`div class=boxspan class=tagRetrospectivaspanpMelhoria contínua escolha uma prática para institucionalizar no seu projeto.p${a.map(p=`button onclick=adopt('${p}')b${PR[p][0]}bbrspan class=m${PR[p][1]}spanbutton`).join()}div`}
+function adopt(p){s.pr.push(p);step()}
+function end(z){let v=s.v,ok=!z&&v.every(x=x=50)&&v[0]=60,T=zFracassookProjeto de excelênciaEntregue com ressalvas,
+sk=s.log.filter(l=!l.g),by={};s.log.forEach(l={let n=CAT[l.c[1]];by[n]=by[n][0,0];by[n][l.g01]++});
+let low=v.map((x,k)=x(k5060)N[k]).filter(Boolean),who=z(z==PrazoDz==EquipeAM)M,
+ep=zED[z]okDona Marta sorri o app está no ar e o time sai orgulhoso.O app vai ao ar, mas com arestas. Dona Marta aceita, desconfiada.;
+$(app).innerHTML=bars()+`div class=box ${okwarn}div class=who${av(who)}divh2${T}h2divdivp“${ep}”p${zok`p class=mAbaixo do esperado ${low.join(, )}.p`}div
+h2Diagnóstico do projetoh2div class=boxbComo foi (AS-IS)btabletrthProcessoththExecutadasththAtalhosthtr${Object.entries(by).map(([n,x])=`trtd${n}tdtd${x[0]}tdtd${x[1]}tdtr`).join()}tablep class=mPráticas adotadas ${s.pr.lengths.pr.map(p=PR[p][0]).join(; )nenhuma}. Retrabalhos ainda pendentes ${s.q.length}.pdiv
+div class=boxbSintoma × causabp class=m${low.lengthzO sintoma é o indicador baixo. A causa está nos atalhosSem sintomas relevantes.}p${sk.map(l=`p• ${l.t} span class=m(${l.c[7]})spanp`).join()pNenhum atalho tomado.p}div
+div class=boxbComo deveria ser (TO-BE)b${sk.map(l=`p• Em vez de “${l.t}” ${l.c[3]}.p`).join()pContinue assim.p}p class=mProcesso demais também pesa (burocratizar). O ideal é adaptar o processo ao projeto.pdiv
+button class=p onclick=start()Jogar de novobutton`}
+start();
+scriptbodyhtml
