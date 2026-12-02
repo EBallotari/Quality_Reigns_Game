@@ -50,9 +50,23 @@ nao:["M","R","Isso não é o que eu pedi!","Revisar os requisitos com a cliente 
 val:["M","V","Posso ver o app funcionando?","Demonstrar e coletar o aceite",[10,-5,0,0],"Entregar sem validar",[-10,5,5,0],"VV, ITP 6, GPR 15",1],
 lic:["D","C","O projeto está acabando. Vamos encerrar?","Registrar lições aprendidas e encerrar formalmente",[5,-5,0,5],"Seguir adiante sem registrar",[-5,5,5,0],"GPR 16, 19; GPC 4",1],
 med:["D","M","Como está o projeto, em números?","Mostrar medidas simples (defeitos, retrabalho, esforço)",[5,-5,5,0],"Responder pela impressão",[-5,0,-10,0],"MED 3-4",0],
+pri:["M","R","Todas as 12 funcionalidades são prioridade máxima!","Priorizar com ela e fechar o escopo do primeiro lançamento",[5,-5,0,0],"Aceitar tudo como prioridade",[-10,5,5,-5],"REQ 1-2, GPR 1",1],
+bet2:["B","P","Errei o deploy e derrubei o sistema. A culpa é minha.","Analisar a causa com o time e ajustar o processo",[5,-5,0,10],"Culpar o Beto na reunião",[-5,0,0,-15],"GPR 19, GPE 13",1],
+seg:["A","A","Achei uma falha de segurança no pagamento. Corrigir agora atrasa a entrega.","Registrar, priorizar e corrigir agora",[10,-10,-5,0],"Adiar a correção para depois do lançamento",[-15,10,5,0],"VV 4, GPR 10 e 19",1],
+ver:["C","V","O time já sobrescreveu o trabalho um do outro duas vezes.","Adotar controle de versões e baselines",[5,-5,0,5],"Pedir que avisem no chat antes de mexer",[-10,5,0,-5],"GCO 1-4",1],
+con:["A","P","Eu e o Beto discordamos sobre quem faz o quê.","Mediar e definir as responsabilidades",[0,-5,0,10],"Deixar que se resolvam sozinhos",[-5,0,0,-15],"GPE 12-13",0],
+cap:["B","P","Precisamos aprender a testar melhor. Dá para liberar tempo?","Liberar tempo para o treinamento",[5,-5,-5,10],"Negar: “sem tempo”",[0,5,5,-10],"GPE 1-2, CDV 4-5; CAP 1-2",0],
+def:["C","V","Apareceu um defeito nos testes.","Registrar, analisar a causa e corrigir",[10,-5,5,0],"Corrigir rápido sem registrar",[-5,5,0,0],"VV 4, GPR 19",1],
+mal:["D","M","Os números mostram muito retrabalho. Ignoramos?","Analisar os dados e agir na causa",[5,-5,0,0],"Ignorar os números",[-5,5,0,0],"MED 4-5",0],
+aud:["C","A","Uma auditoria rápida mostra que o time pulou uma revisão.","Registrar a não conformidade e corrigir o processo",[10,-5,-5,0],"Ignorar",[-10,5,0,0],"CP-F (iv)(v), GPC 3",1],
+omi:["D","A","Vamos tirar essa não conformidade do relatório.","Reportar com transparência",[10,0,0,-5],"Omitir",[-15,5,0,5],"CP-F (v), GPC 3",1],
+est:["D","G","O time estimou 40 dias, mas eu preciso de 25.","Manter o escopo e pedir mais prazo e verba",[5,-10,-10,5],"Cortar escopo para caber em 25 dias",[-5,10,0,-5],"GPR 5, 11, 18",0,0,1],
+ovt:["A","P","Posso fazer hora extra para fechar o módulo antes do prazo.","Recusar e replanejar a entrega",[0,-5,0,5],"Aceitar a hora extra só desta vez",[0,10,0,-10],"GPR 6, 14",0,0,1],
+frl:["D","G","Dá para contratar uma freelancer por 2 sprints.","Seguir só com o time atual",[0,-5,5,-5],"Contratar a freelancer",[0,10,-10,5],"GPR 6, 7, 11",0,0,1],
+tst:["C","V","Só dá para testar um fluxo neste sprint.","Testar o pagamento, que é crítico",[10,-10,0,0],"Testar o cadastro, que quase todos usam",[5,-5,0,0],"VV 1",0,0,1],
 bur:["D","G","Quero 12 aprovações para cada mudança!","Adaptar: aprovar só o que muda escopo, custo ou prazo",[5,-5,0,5],"Cumprir todas as 12 aprovações",[0,-15,-5,-10],"GPR 2; Aula 2",0]},
 pk=a=>a[Math.floor(Math.random()*a.length)],
-BT=[()=>"amb",()=>pk(["prz","risk","cic"]),()=>"beto",()=>"mud",()=>"ana",()=>"rev",f=>f.ana?"dem":pk(["rec","gar"]),f=>f.rev?"bug":"chk",f=>f.amb||f.mud?"nao":"val",()=>pk(["lic","med","bur"])],
+BT=[()=>pk(["amb","pri"]),()=>pk(["prz","risk","cic","est"]),()=>pk(["beto","bet2"]),()=>pk(["mud","ver","frl"]),()=>pk(["ana","ovt","con"]),()=>pk(["rev","def","tst"]),f=>f.ana||f.ovt?"dem":pk(["rec","gar","cap"]),f=>f.V?"bug":pk(["chk","aud","seg"]),f=>f.R?"nao":"val",()=>pk(["lic","med","bur","mal","omi"])],
 PR={plan:["Plano e acompanhamento (GPR 5, 14, 18)","Em cada carta, a maior perda entre Prazo e Orçamento diminui em 5."],
 req:["Gerência de requisitos (REQ 4, 5)","Cartas de Requisitos nunca reduzem a Qualidade."],
 aud:["Avaliação objetiva (CP-F, GPC 3)","A cada sprint, 1 retrabalho pendente é detectado e cancelado."],
@@ -63,7 +77,7 @@ function av(k){let[,,sk,hr,st,sh,a,bg]=CH[k],H=[`<path d="M26 52c-2-24 10-34 24-
 return `<svg class="av" viewBox="0 0 100 100" role="img" aria-label="${CH[k][0]}"><rect width="100" height="100" rx="14" fill="${bg}"/>${st==2?H[2]:""}<path d="M14 100c0-22 14-30 36-30s36 8 36 30z" fill="${sh}"/>${a==2?'<path d="M50 72l-4 8 4 16 4-16z" fill="#b22"/>':""}<ellipse cx="50" cy="48" rx="19" ry="22" fill="${sk}"/>${st==2?"":H[st]}<circle cx="43" cy="47" r="2.2" fill="#222"/><circle cx="57" cy="47" r="2.2" fill="#222"/><path d="M43 58q7 6 14 0" stroke="#222" fill="none" stroke-width="2"/>${a==1?'<g fill="none" stroke="#222" stroke-width="1.6"><circle cx="43" cy="47" r="6"/><circle cx="57" cy="47" r="6"/><path d="M49 47h2"/></g>':""}</svg>`}
 let s,$=i=>document.getElementById(i),sh=a=>a.sort(()=>Math.random()-.5),cl=x=>Math.max(0,Math.min(100,x)),sg=n=>(n>0?"+":"")+n;
 function start(){s={i:0,v:[50,50,50,50],q:[],pr:[],f:{},log:[]};
-$("app").innerHTML=`<h1>Qualidade em Jogo</h1><p class="m">A FarmaBem, rede de farmácias, contratou o seu time para entregar um app de pedidos em 10 sprints. Você é o gerente do projeto. A cada sprint, alguém do time ou do cliente traz uma situação e você decide. Atalhos ganham Prazo ou Orçamento agora, mas derrubam a Qualidade e voltam como retrabalho. Nos sprints 3, 6 e 9 você escolhe uma prática do MR-MPS para adotar. Cada opção mostra, abaixo do texto, o que ela faz com cada indicador: + verde quando ganha, − vermelho quando perde, e quanto maior o símbolo, maior o impacto. Mas atenção: atalhos ganham algo agora e cobram caro depois.</p><div class="box cast">${Object.keys(CH).map(k=>`<div>${av(k)}<br><b>${CH[k][0]}</b><br><span class="m">${CH[k][1]}</span></div>`).join("")}</div><div class="box"><b>Como vencer:</b> terminar o sprint 10 com os 4 indicadores em pelo menos 50 e Qualidade em pelo menos 60. Se qualquer indicador chegar a 0, o projeto acaba na hora. Todos começam em 50.</div><button class="p" onclick="step()">Começar</button>`}
+$("app").innerHTML=`<h1>Qualidade em Jogo</h1><p class="m">A FarmaBem, rede de farmácias, contratou o seu time para entregar um app de pedidos em 10 sprints. Você é o gerente do projeto. A cada sprint, alguém do time ou do cliente traz uma situação e você decide. Atalhos ganham Prazo ou Orçamento agora, mas derrubam a Qualidade e voltam como retrabalho. Nos sprints 3, 6 e 9 você escolhe uma prática do MR-MPS para adotar. Cada opção mostra, abaixo do texto, o que ela faz com cada indicador: + verde quando ganha, − vermelho quando perde, e quanto maior o símbolo, maior o impacto. Mas atenção: atalhos ganham algo agora e cobram caro depois. Algumas situações não têm resposta certa: você precisa pesar o que mais importa naquele momento.</p><div class="box cast">${Object.keys(CH).map(k=>`<div>${av(k)}<br><b>${CH[k][0]}</b><br><span class="m">${CH[k][1]}</span></div>`).join("")}</div><div class="box"><b>Como vencer:</b> terminar o sprint 10 com os 4 indicadores em pelo menos 50 e Qualidade em pelo menos 60. Se qualquer indicador chegar a 0, o projeto acaba na hora. Todos começam em 50.</div><button class="p" onclick="step()">Começar</button>`}
 function bars(){return `<div class="bars">${s.v.map((x,k)=>`<div class="bar ${x<25?"low":""}"><b><span>${N[k]}</span><span>${x}</span></b><div class="tr"><i style="width:${x}%"></i></div></div>`).join("")}</div><p class="m">Sprint ${Math.min(s.i+1,10)}/10 · Retrabalhos pendentes: ${s.q.length}${s.pr.length?" · Práticas: "+s.pr.map(p=>PR[p][0].split(" (")[0]).join(", "):""}</p>`}
 function lost(){let k=s.v.findIndex(x=>x<=0);if(k>=0){end(N[k]);return 1}}
 function step(){if(s.i>=10)return end();
@@ -73,26 +87,26 @@ s.q=s.q.filter(d=>d>s.i);if(lost())return;
 let id=BT[s.i](s.f),c=K[id],o=sh([[c[3],c[4],1],[c[5],c[6],0]]),w=CH[c[0]];
 s.cur=[id,c,o];
 $("app").innerHTML=bars()+b+`<div class="box"><div class="who">${av(c[0])}<div><b>${w[0]}</b><br><span class="m">${w[1]}</span></div></div><span class="tag">${CAT[c[1]]}</span><p>“${c[2]}”</p>${o.map((x,k)=>`<button onclick="pick(${k})">${x[0]}${dots(ef(c,x))}</button>`).join("")}</div>`}
-function ef(c,x){let e2=x[1].map(d=>!x[2]&&d<0?-Math.ceil(-d*1.5/5)*5:d);
+function ef(c,x){let e2=x[1].map(d=>!x[2]&&!c[10]&&d<0?-Math.ceil(-d*1.5/5)*5:d);
 if(s.pr.includes("req")&&c[1]=="R"&&e2[0]<0)e2[0]=0;
 if(s.pr.includes("rh")&&e2[3]<0)e2[3]=Math.min(0,e2[3]+5);
 if(s.pr.includes("plan")){let j=e2[1]<=e2[2]?1:2;if(e2[j]<0)e2[j]=Math.min(0,e2[j]+5)}
 return e2}
 function dots(e){let m=s.pr.includes("med");return `<div class="dt">${e.map((d,j)=>{let a=Math.abs(d),z=a?(a<=5?16:a<=10?24:34):14;return `<span><u><b class="${d>0?"up":d<0?"dn":""}" style="font-size:${z}px;${a?"":"opacity:.3"}">${d>0?"+":d<0?"−":"·"}</b></u>${N[j]}${m&&a?` <em class="${d>0?"up":"dn"}">${sg(d)}</em>`:""}</span>`}).join("")}</div>`}
 function pick(k){let[id,c,o]=s.cur,[t,e,g]=o[k],e2=ef(c,o[k]);
-let rw=!g&&c[8];if(rw)s.q.push(s.i+2);if(!g)s.f[id]=1;
+let rw=!g&&c[8];if(rw)s.q.push(s.i+2);if(!g){s.f[id]=1;if(!c[10])s.f[c[1]]=1}
 e2.forEach((d,j)=>s.v[j]=cl(s.v[j]+d));
 let bonus=!s.q.length;if(bonus)s.v[1]=cl(s.v[1]+5);
 s.log.push({c,g,t});
 let f=e2.map((d,j)=>d?`<span class="${d>0?"up":"dn"}">${N[j]} ${sg(d)}</span>`:"").filter(Boolean).join(" · ");
-$("app").innerHTML=bars()+`<div class="box"><p><b>${t}</b></p><p>${f||"Sem efeito direto."}${bonus?` <span class="up">Processo em dia: Prazo +5</span>`:""}${rw?` <span class="dn">Retrabalho a caminho (em 2 sprints)</span>`:""}</p><p class="m">${g?"Prática executada":"Atalho"} · Base no guia: ${c[7]}</p><button class="p" onclick="nxt()">Continuar</button></div>`;
+$("app").innerHTML=bars()+`<div class="box"><p><b>${t}</b></p><p>${f||"Sem efeito direto."}${bonus?` <span class="up">Processo em dia: Prazo +5</span>`:""}${rw?` <span class="dn">Retrabalho a caminho (em 2 sprints)</span>`:""}</p><p class="m">${c[10]?"Decisão sem resposta certa":g?"Prática executada":"Atalho"} · Base no guia: ${c[7]}</p><button class="p" onclick="nxt()">Continuar</button></div>`;
 if(lost())return}
 function nxt(){s.i++;if([3,6,9].includes(s.i))retro();else step()}
 function retro(){let a=Object.keys(PR).filter(p=>!s.pr.includes(p));
 $("app").innerHTML=bars()+`<div class="box"><span class="tag">Retrospectiva</span><p>Melhoria contínua: escolha uma prática para institucionalizar no seu projeto.</p>${a.map(p=>`<button onclick="adopt('${p}')"><b>${PR[p][0]}</b><br><span class="m">${PR[p][1]}</span></button>`).join("")}</div>`}
 function adopt(p){s.pr.push(p);step()}
 function end(z){let v=s.v,ok=!z&&v.every(x=>x>=50)&&v[0]>=60,T=z?"Fracasso":ok?"Projeto de excelência":"Entregue com ressalvas",
-sk=s.log.filter(l=>!l.g),by={};s.log.forEach(l=>{let n=CAT[l.c[1]];by[n]=by[n]||[0,0];by[n][l.g?0:1]++});
+sk=s.log.filter(l=>!l.g&&!l.c[10]),by={};s.log.forEach(l=>{if(l.c[10])return;let n=CAT[l.c[1]];by[n]=by[n]||[0,0];by[n][l.g?0:1]++});
 let low=v.map((x,k)=>x<(k?50:60)?N[k]:"").filter(Boolean),who=z?(z=="Prazo"?"D":z=="Equipe"?"A":"M"):"M",
 ep=z?ED[z]:ok?"Dona Marta sorri: o app está no ar e o time sai orgulhoso.":"O app vai ao ar, mas com arestas. Dona Marta aceita, desconfiada.";
 $("app").innerHTML=bars()+`<div class="box ${ok?"":"warn"}"><div class="who">${av(who)}<div><h2>${T}</h2></div></div><p>“${ep}”</p>${z||ok?"":`<p class="m">Abaixo do esperado: ${low.join(", ")}.</p>`}</div>
