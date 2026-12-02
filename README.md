@@ -107,10 +107,7 @@ README.md    # este arquivo
 
 ## Integrantes
 
-- Nome 1
-- Nome 2
-- Nome 3
+- Arthur Luiz Vieira 
+- Eduardo Ballotari
+- Gabriel Fiori
 
-## Uso de inteligência artificial
-
-Ferramentas de inteligência artificial foram usadas como apoio ao desenvolvimento, e os integrantes compreendem e conseguem explicar o que foi produzido.
