@@ -110,8 +110,8 @@ README.md    # este arquivo
 
 ## Integrantes
 
-Arthur Luiz Vieira
-Eduardo Barbosa Ballotari
-Gabriel Fiori
+- Arthur Luiz Vieira
+- Eduardo Barbosa Ballotari
+- Gabriel Fiori
 
 
