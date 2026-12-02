@@ -4,7 +4,6 @@ Jogo educativo de decisões sobre **qualidade e melhoria de processos de softwar
 
 **Jogar online:** https://eballotari.github.io/Quality_Reigns_Game/
 
-> Trabalho da disciplina de Qualidade de Software (UniFil). Jogo original, desenvolvido pelo grupo, com a mecânica de decisões e consequências inspirada em jogos como Reigns.
 
 ## Resumo
 
